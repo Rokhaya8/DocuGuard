@@ -1,0 +1,24 @@
+# Secrets : ne jamais commiter la clé API
+.env
+
+# Environnement virtuel
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Index et caches générés
+*.faiss
+*.index
+.cache/
+
+# Éditeurs et système
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
