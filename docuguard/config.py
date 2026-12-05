@@ -21,3 +21,10 @@ CHUNK_OVERLAP = 120   # caractères répétés entre deux chunks consécutifs
 # --- Embeddings (étape 1, partie C) ---
 # Modèle multilingue : il comprend le français. Vecteurs de 384 nombres.
 EMBED_MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+
+TOP_K = 4  # nombre de passages renvoyés par la recherche
+
+# --- Garde-fous (étape 1, partie D) ---
+# Sous ce score, aucun passage n'est jugé assez proche : refus sans appeler Gemini.
+# Volontairement bas : il ne doit éliminer que les questions hors sujet.
+MIN_SCORE = 0.40
