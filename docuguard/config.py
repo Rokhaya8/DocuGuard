@@ -28,3 +28,7 @@ TOP_K = 4  # nombre de passages renvoyés par la recherche
 # Sous ce score, aucun passage n'est jugé assez proche : refus sans appeler Gemini.
 # Volontairement bas : il ne doit éliminer que les questions hors sujet.
 MIN_SCORE = 0.40
+
+# --- Extraction structurée (étape 2) ---
+# Taille maximale du texte envoyé à Gemini pour faire la fiche
+EXTRACT_MAX_CHARS = 150_000
