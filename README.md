@@ -1,143 +1,160 @@
 # DocuGuard
 
-**Un agent IA qui analyse des documents métiers et ne répond qu'avec des informations sourcées.**
+**Un agent IA qui répond à vos questions sur un document PDF en s'appuyant uniquement sur son contenu, pour des réponses fiables et toujours sourcées.**
 
-DocuGuard répond aux questions sur un document PDF en citant l'extrait exact utilisé et son numéro de page. Si l'information n'est pas dans le document, il répond « Information absente du document » au lieu d'inventer.
-
-> 🚧 **Projet en cours de développement.** La feuille de route ci-dessous indique l'avancement.
+🔗 **Démo en ligne** : _lien à venir_
 
 ---
 
-## Pourquoi ce projet
+## Pourquoi
 
-Les LLM ont tendance à inventer des réponses plausibles (hallucinations). Dans un contexte professionnel (contrats, procédures, rapports), une réponse fausse mais convaincante est pire que pas de réponse.
+Les LLM ont tendance à inventer des réponses plausibles. Sur un rapport, un cours ou un manuel, une réponse fausse mais convaincante est pire que pas de réponse.
 
-DocuGuard est construit autour d'un principe simple : **ne répondre que si l'information est dans le document, et le prouver**. Chaque réponse est accompagnée de sa source, et la qualité du système est mesurée par une évaluation automatique.
+DocuGuard part d'un principe simple : **ne rien affirmer qui ne soit prouvé par le document**. Chaque réponse s'appuie sur un extrait recopié mot pour mot, que le code vérifie avant de l'afficher. Si la preuve manque, DocuGuard le dit.
 
-## Fonctionnalités
+## Ce qu'il fait
 
-| Fonctionnalité | Description |
-| --- | --- |
-| **Questions sourcées (RAG)** | Chaque réponse cite l'extrait exact du document et sa page. |
-| **Garde-fous** | Refus explicite si l'information est absente, et vérification automatique que la citation existe mot pour mot dans le document. |
-| **Extraction structurée** | Transformation du document en fiche JSON validée par un schéma Pydantic (points clés, risques, prérequis, actions), avec nouvel essai en cas d'erreur. |
-| **Agent** | Le LLM choisit lui-même ses outils (recherche, extraction, vérification de citation) selon la question. |
-| **Évaluation** | Jeu de questions test, dont certaines volontairement sans réponse, et score automatique : exactitude, citations valides, refus corrects, faux refus. |
+| Demande                                                                                      | Ce que fait DocuGuard                                                                                                        |
+| -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| **Une question précise** : « Quel pourcentage des besoins humanitaires a été financé ? »     | Réponse + extrait exact + page : _35 %, « … les donateurs ont versé 16 milliards de dollars, soit 35 % … » (page 20 du PDF)_ |
+| **Une question sans réponse dans le document** : « Combien de pays sont membres de l'ONU ? » | _Information absente du document_, même si le LLM connaît la réponse par ailleurs                                            |
+| **Une fiche de synthèse**                                                                    | Résumé, points clés, chiffres clés, définitions et éléments à retenir, **chacun accompagné de sa preuve** et de sa page      |
 
-### Exemple d'utilisation
+Un **agent** choisit lui-même l'outil adapté à la demande : recherche dans le document, fiche de synthèse ou vérification d'une citation.
 
-| Question | Réponse attendue |
-| --- | --- |
-| « Quel est le délai de paiement ? » | « 30 jours après réception de la facture » + extrait cité + page |
-| « Quel est le salaire du directeur ? » | « Information absente du document » |
-| « Résume les principaux risques. » | Fiche structurée : points clés, risques, prérequis, actions |
-
-## Architecture prévue
+## Architecture
 
 ```mermaid
 flowchart TD
-    subgraph IDX["1. Indexation (une fois par document)"]
-        A["PDF<br/>PyMuPDF"] --> B["Découpage en chunks<br/>LangChain text splitter"]
-        B --> C["Embeddings<br/>sentence-transformers"]
-        C --> D[("Index FAISS")]
+    subgraph IDX["Indexation (une fois par document)"]
+        A["PDF<br/>PyMuPDF + nettoyage"] --> B["Découpage en chunks<br/>800 caractères, chevauchement 120"]
+        B --> C["Embeddings<br/>sentence-transformers multilingue"]
+        B --> D["Index mots-clés<br/>BM25"]
+        C --> E[("Index FAISS")]
     end
 
-    subgraph Q["2. Question et réponse"]
-        UI["Interface<br/>Streamlit / FastAPI"] -->|question| AG["Agent Gemini<br/>LangGraph"]
-        AG --> R["Réponse sourcée<br/>ou « Information absente »"]
+    subgraph Q["Réponse à une demande"]
+        UI["Interface Streamlit"] --> AG["Agent Gemini<br/>LangChain + LangGraph"]
+        AG --> T1["rechercher_document"]
+        AG --> T2["extraire_fiche"]
+        AG --> T3["verifier_citation"]
+        T1 --> H["Recherche hybride<br/>FAISS + BM25, fusion RRF"]
+        H --> G["Gemini + garde-fous"]
+        AG --> V["Vérification finale<br/>des citations de la réponse"]
+        V --> UI
     end
 
-    subgraph T["3. Outils de l'agent"]
-        T1["rechercher_document<br/>question factuelle"]
-        T2["extraire_structure<br/>synthèse JSON validée"]
-        T3["verifier_citation<br/>contrôle mot pour mot"]
-    end
-
-    AG --> T1
-    AG --> T2
-    AG --> T3
-    D -.->|passages pertinents| T1
+    E -.-> H
+    D -.-> H
 ```
 
-**Fonctionnement :**
+**Recherche hybride.** La recherche par le sens (embeddings) gère bien les reformulations ; la recherche par mots-clés (BM25) trouve les expressions exactes et ignore le bruit des pieds de page. Les deux classements sont fusionnés par rangs (_Reciprocal Rank Fusion_).
 
-1. **Indexation** : le texte du PDF est extrait page par page, découpé en morceaux (chunks), puis chaque morceau est transformé en vecteur (embedding) et rangé dans un index FAISS.
-2. **Recherche** : à chaque question, on retrouve les passages les plus proches par similarité cosinus.
-3. **Génération** : Gemini répond uniquement à partir de ces passages, en citant sa source.
-4. **Garde-fous** : trois niveaux de contrôle avant de répondre :
-   - un seuil de similarité (aucun passage pertinent → refus, sans appeler le LLM) ;
-   - la consigne donnée au LLM de refuser si la réponse n'est pas dans les extraits ;
-   - une vérification en code que la citation existe mot pour mot dans le document.
+**Garde-fous**, du plus simple au plus strict :
+
+1. **Seuil de similarité** : une question hors sujet est refusée sans appeler le LLM.
+2. **Jugement du LLM** : sortie JSON imposée, avec un champ « réponse trouvée : oui / non ».
+3. **Citation vérifiée en code** : l'extrait doit exister mot pour mot dans le document ; la page est calculée par le code, jamais par le LLM.
+4. **Chiffres fidèles** (fiche) : chaque nombre d'un élément doit figurer dans sa preuve ; un nombre ne peut pas devenir un pourcentage.
+5. **Vérification finale** : les citations de la réponse rédigée par l'agent sont revérifiées, et la fiche est affichée telle que le code l'a mise en forme, sans réécriture par le LLM.
+
+## Résultats
+
+### Évaluation automatique : rapport annuel de l'ONU 2026 (36 pages)
+
+Jeu de test de 20 questions écrites à la main : 12 avec réponse, 6 sans réponse (dont certaines connues du LLM) et 2 questions pièges.
+
+| Mesure                                  | Embeddings seuls | **Recherche hybride** |
+| --------------------------------------- | ---------------- | --------------------- |
+| Rappel@4 de la recherche                | 67 %             | **100 %**             |
+| Réponses correctes                      | 8/12             | **12/12**             |
+| Faux refus                              | 4/12             | **0/12**              |
+| Réponses incorrectes                    | 0/12             | **0/12**              |
+| Refus corrects (sans réponse et pièges) | 8/8              | **8/8**               |
+| **Inventions**                          | **0/8**          | **0/8**               |
+
+L'évaluation sépare la recherche et la génération. Elle a montré que les 4 erreurs de la première version venaient toutes de la recherche, ce qui a orienté la correction vers la recherche hybride.
+
+### Test sur un second document : manuel de l'OMM sur les indices de sécheresse (52 pages)
+
+Document de nature différente (manuel technique), sans aucun réglage spécifique, sur 7 questions : 5 réponses correctes, 1 incomplète, 1 faux refus, **0 invention**. Toutes les citations de la fiche de synthèse ont été vérifiées (15/15).
+
+> Ces jeux de test restent petits. Le second document montre que la fiabilité tient (aucune invention), mais que la recherche peut encore manquer un passage lorsque de nombreuses sections se ressemblent.
 
 ## Stack technique
 
-| Brique | Outil | Rôle |
-| --- | --- | --- |
-| Lecture des documents | PyMuPDF | Extraire le texte des PDF |
-| Découpage | LangChain (text splitter) | Couper le texte en chunks |
-| Embeddings | Hugging Face (sentence-transformers) | Transformer chaque chunk en vecteur |
-| Recherche | FAISS | Retrouver les chunks les plus proches de la question |
-| LLM | API Gemini | Répondre, extraire, raisonner |
-| Sortie structurée | Pydantic | Définir et valider le schéma JSON |
-| Agent | LangGraph | Laisser le LLM choisir ses outils |
-| API | FastAPI | Exposer les fonctionnalités |
-| Interface | Streamlit | Démo visuelle |
-| Déploiement | Hugging Face Spaces | Démo en ligne |
-
-## Structure prévue du dépôt
-
-```
-docuguard/
-├── data/                  # PDF d'exemple
-├── docuguard/
-│   ├── config.py          # paramètres (modèles, taille des chunks, seuil)
-│   ├── ingest.py          # PDF -> chunks -> index FAISS
-│   ├── rag.py             # recherche + réponse sourcée + refus
-│   ├── extract.py         # extraction structurée Pydantic
-│   └── agent.py           # agent et ses outils
-├── eval/
-│   ├── questions.json     # jeu de questions test
-│   └── run_eval.py        # calcul des scores
-├── api.py                 # API FastAPI
-├── app.py                 # interface Streamlit
-├── requirements.txt
-├── .env.example
-└── README.md
-```
-
-## Feuille de route
-
-- [ ] **Étape 0 — Environnement** : environnement virtuel, dépendances, configuration, clé API en variable d'environnement.
-- [ ] **Étape 1 — RAG de base et garde-fous** : lecture du PDF, découpage, embeddings, index FAISS, réponse avec citation et page, refus « Information absente du document », vérification des citations.
-- [ ] **Étape 2 — Extraction structurée** : schéma Pydantic, JSON validé, nouvel essai en cas d'erreur.
-- [ ] **Étape 3 — Agent** : recherche, extraction et vérification transformées en outils, choix des outils par le LLM.
-- [ ] **Étape 4 — Évaluation** : jeu de 20 questions (dont des questions sans réponse et des pièges) et score automatique.
-- [ ] **Étape 5 — Mise en ligne** : API FastAPI, interface Streamlit, déploiement sur Hugging Face Spaces.
-
-## Évaluation
-
-*Résultats à venir (étape 4).*
-
-| Mesure | Ce qu'elle vérifie | Score |
-| --- | --- | --- |
-| Exactitude | Questions avec réponse : la réponse contient l'information attendue | — |
-| Citations valides | La citation existe mot pour mot dans le document | — |
-| Refus corrects | Questions sans réponse : l'outil répond « Information absente » | — |
-| Faux refus | Questions avec réponse : l'outil refuse à tort | — |
+| Brique                          | Outil                                                           |
+| ------------------------------- | --------------------------------------------------------------- |
+| Lecture des PDF                 | PyMuPDF                                                         |
+| Découpage                       | LangChain text splitters                                        |
+| Embeddings                      | sentence-transformers (`paraphrase-multilingual-MiniLM-L12-v2`) |
+| Recherche                       | FAISS + BM25 (`rank-bm25`), fusion RRF                          |
+| LLM                             | API Gemini (`gemini-3.5-flash-lite`)                            |
+| Sortie structurée et validation | Pydantic                                                        |
+| Agent                           | LangChain (`create_agent`), exécuté par LangGraph               |
+| Interface                       | Streamlit                                                       |
 
 ## Lancer le projet en local
 
-*Instructions à venir (étape 5).*
+```bash
+git clone https://github.com/Rokhaya8/DocuGuard.git
+cd DocuGuard
+python -m venv .venv
+source .venv/Scripts/activate      # Windows (Git Bash) ; sous Mac/Linux : source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Copie `.env.example` en `.env` et renseigne ta clé API Gemini (gratuite sur Google AI Studio) :
+
+```
+GOOGLE_API_KEY=ta_cle_api_gemini
+GEMINI_MODEL=gemini-3.5-flash-lite
+```
+
+Puis lance l'interface :
+
+```bash
+streamlit run app.py
+```
+
+Pour relancer l'évaluation, place un PDF dans `data/` et adapte les chemins de `evaluation/` :
+
+```bash
+python -m evaluation.eval_retrieval   # recherche seule, sans appel au LLM
+python -m evaluation.eval_answers     # réponses complètes
+```
+
+## Structure du dépôt
+
+```
+docuguard/
+├── config.py       # réglages : modèles, découpage, recherche, seuils
+├── ingest.py       # lecture et nettoyage du PDF, découpage en chunks
+├── index.py        # embeddings, FAISS, BM25 et recherche hybride
+├── rag.py          # réponse sourcée et garde-fous
+├── extract.py      # fiche de synthèse, validation et vérification des chiffres
+└── agent.py        # agent, outils et vérification finale
+evaluation/
+├── questions.json      # jeu de test
+├── eval_retrieval.py   # rappel@k de la recherche
+├── eval_answers.py     # exactitude, faux refus, inventions
+└── results/            # résultats datés de chaque évaluation
+scripts/            # scripts d'exploration et de test
+app.py              # interface Streamlit
+```
+
+Les documents de test ne sont pas inclus dans le dépôt, pour des raisons de droits d'auteur.
 
 ## Limites connues
 
-*À compléter au fil du projet.* Limites anticipées :
+- Les PDF scannés et le contenu des images (graphiques, infographies) ne sont pas pris en charge.
+- Les mises en page complexes (magazine, encadrés) sont imparfaitement extraites, et les phrases à cheval sur deux pages sont coupées.
+- Les citations indiquent le numéro de page du PDF, qui peut différer du numéro imprimé.
+- La recherche peut manquer un passage quand de nombreuses sections se ressemblent (fiches de même structure).
+- La fiche de synthèse privilégie le début des longs documents.
+- Le garde-fou vérifie l'existence des preuves et la fidélité des chiffres, pas le sens complet de chaque reformulation.
+- Démo sur l'offre gratuite de Gemini : les passages lus sont transmis à Google. **N'envoyez pas de documents confidentiels.**
 
-- PDF scannés non pris en charge (pas d'OCR).
-- Tableaux et mises en page complexes imparfaitement extraits.
-- Un seul document analysé à la fois.
-- Évaluation sur un jeu de questions de petite taille.
+## Auteure
 
-## Auteur
-
-Rokhaya — [LinkedIn](#) · [GitHub](#)
+Rokhaya — [LinkedIn](#) · [GitHub](https://github.com/Rokhaya8)
