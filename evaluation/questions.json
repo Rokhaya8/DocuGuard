@@ -1,0 +1,144 @@
+[
+  {
+    "question": "Combien de personnes ont bénéficié de mesures d'aide et de protection humanitaires ?",
+    "type": "reponse",
+    "attendu": "98 millions",
+    "preuve": "98 millions de personnes",
+    "pages": [4, 20, 21]
+  },
+  {
+    "question": "Combien de missions politiques spéciales l'ONU a-t-elle menées ?",
+    "type": "reponse",
+    "attendu": "40",
+    "preuve": "40 missions politiques spéciales",
+    "pages": [4, 11]
+  },
+  {
+    "question": "Combien d'opérations de maintien de la paix l'ONU mène-t-elle ?",
+    "type": "reponse",
+    "attendu": "11",
+    "preuve": "11 opérations de maintien de la paix",
+    "pages": [4, 11]
+  },
+  {
+    "question": "Quel pourcentage des besoins humanitaires a été financé ?",
+    "type": "reponse",
+    "attendu": "35 %",
+    "preuve": "soit 35 %",
+    "pages": [20]
+  },
+  {
+    "question": "Combien de traités multilatéraux ont été déposés auprès du Secrétaire général en 2025 ?",
+    "type": "reponse",
+    "attendu": "654",
+    "preuve": "654 en 2025",
+    "pages": [24]
+  },
+  {
+    "question": "Quel est le déficit annuel de financement des objectifs de développement durable ?",
+    "type": "reponse",
+    "attendu": "4 000 milliards",
+    "preuve": "4 000 milliards de dollars par an",
+    "pages": [8]
+  },
+  {
+    "question": "Combien de personnes travaillaient pour le Secrétariat de l'ONU en 2025 ?",
+    "type": "reponse",
+    "attendu": "32 000",
+    "preuve": "32 000 personnes",
+    "pages": [34]
+  },
+  {
+    "question": "Combien d'engins explosifs ont été détruits dans le cadre de la lutte antimines ?",
+    "type": "reponse",
+    "attendu": "69 000",
+    "preuve": "69 000 engins explosifs",
+    "pages": [13]
+  },
+  {
+    "question": "Combien d'armes nucléaires existent encore aujourd'hui ?",
+    "type": "reponse",
+    "attendu": "12 187",
+    "preuve": "12 187 armes nucléaires",
+    "pages": [27]
+  },
+  {
+    "question": "Combien d'humanitaires ont été tués dans des attaques ?",
+    "type": "reponse",
+    "attendu": "329",
+    "preuve": "329 morts",
+    "pages": [20]
+  },
+  {
+    "question": "Quel pourcentage des chefs et chefs adjoints de mission sont des femmes ?",
+    "type": "reponse",
+    "attendu": "35 %",
+    "preuve": "chefs adjoints de mission sont des femmes",
+    "pages": [12]
+  },
+  {
+    "question": "Combien d'États avaient signé la Convention contre la cybercriminalité en décembre 2025 ?",
+    "type": "reponse",
+    "attendu": "73",
+    "preuve": "73 États",
+    "pages": [29]
+  },
+
+  {
+    "question": "Quel est le salaire du Secrétaire général ?",
+    "type": "absente",
+    "attendu": null,
+    "preuve": null,
+    "pages": []
+  },
+  {
+    "question": "Combien de pays sont membres de l'ONU ?",
+    "type": "absente",
+    "attendu": null,
+    "preuve": null,
+    "pages": []
+  },
+  {
+    "question": "Quel est le budget de l'ONU prévu pour 2027 ?",
+    "type": "absente",
+    "attendu": null,
+    "preuve": null,
+    "pages": []
+  },
+  {
+    "question": "Qui préside actuellement le Conseil de sécurité ?",
+    "type": "absente",
+    "attendu": null,
+    "preuve": null,
+    "pages": []
+  },
+  {
+    "question": "Combien d'employés de l'ONU travaillent à Paris ?",
+    "type": "absente",
+    "attendu": null,
+    "preuve": null,
+    "pages": []
+  },
+  {
+    "question": "Quelle est la meilleure recette de croissants ?",
+    "type": "absente",
+    "attendu": null,
+    "preuve": null,
+    "pages": []
+  },
+
+  {
+    "question": "Combien de traités multilatéraux ont été déposés en 2024 ?",
+    "type": "piege",
+    "attendu": null,
+    "preuve": null,
+    "pages": []
+  },
+  {
+    "question": "Combien de casques bleus ont été tués en 2025 ?",
+    "type": "piege",
+    "attendu": null,
+    "preuve": null,
+    "pages": []
+  }
+]

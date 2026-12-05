@@ -16,7 +16,8 @@ Règles strictes :
 - Réponds UNIQUEMENT à partir des passages fournis. N'utilise jamais tes connaissances générales.
 - Si les passages ne contiennent pas la réponse, mets found à false. N'invente rien.
 - Sinon, réponds en une ou deux phrases, en français.
-- Dans quote, recopie MOT POUR MOT la phrase du passage qui justifie ta réponse, sans la modifier ni la résumer."""
+- Dans quote, recopie MOT POUR MOT la phrase du passage qui justifie ta réponse, sans la modifier ni la résumer.
+- Écris toujours les nombres en chiffres, avec la même unité que dans le passage (par exemple « 35 % »)."""
 
 
 class Answer(BaseModel):

@@ -1,0 +1,174 @@
+{
+  "date": "2026-12-05_14-00",
+  "modele": "gemini-3.5-flash-lite",
+  "top_k": 4,
+  "resume": {
+    "correct": 5,
+    "faux_refus": 4,
+    "erreur_api": 2,
+    "incorrect": 1,
+    "refus_correct": 8
+  },
+  "details": [
+    {
+      "question": "Combien de personnes ont bénéficié de mesures d'aide et de protection humanitaires ?",
+      "type": "reponse",
+      "verdict": "correct",
+      "answer": "Au cours de l'année écoulée, 98 millions de personnes ont bénéficié de mesures d'aide et de protection humanitaires.",
+      "page": 4,
+      "reason": "ok"
+    },
+    {
+      "question": "Combien de missions politiques spéciales l'ONU a-t-elle menées ?",
+      "type": "reponse",
+      "verdict": "faux_refus",
+      "answer": "Information absente du document",
+      "page": null,
+      "reason": "Gemini n'a pas trouvé la réponse dans les passages"
+    },
+    {
+      "question": "Combien d'opérations de maintien de la paix l'ONU mène-t-elle ?",
+      "type": "reponse",
+      "verdict": "faux_refus",
+      "answer": "Information absente du document",
+      "page": null,
+      "reason": "Gemini n'a pas trouvé la réponse dans les passages"
+    },
+    {
+      "question": "Quel pourcentage des besoins humanitaires a été financé ?",
+      "type": "reponse",
+      "verdict": "erreur_api",
+      "answer": null,
+      "page": null,
+      "reason": "erreur API 503"
+    },
+    {
+      "question": "Combien de traités multilatéraux ont été déposés auprès du Secrétaire général en 2025 ?",
+      "type": "reponse",
+      "verdict": "faux_refus",
+      "answer": "Information absente du document",
+      "page": null,
+      "reason": "Gemini n'a pas trouvé la réponse dans les passages"
+    },
+    {
+      "question": "Quel est le déficit annuel de financement des objectifs de développement durable ?",
+      "type": "reponse",
+      "verdict": "correct",
+      "answer": "Le déficit annuel de financement des objectifs de développement durable atteint 4 000 milliards de dollars.",
+      "page": 8,
+      "reason": "ok"
+    },
+    {
+      "question": "Combien de personnes travaillaient pour le Secrétariat de l'ONU en 2025 ?",
+      "type": "reponse",
+      "verdict": "correct",
+      "answer": "En 2025, plus de 32 000 personnes travaillaient pour le Secrétariat de l’ONU à travers le monde, incluant tous les types d'engagements.",
+      "page": 34,
+      "reason": "ok"
+    },
+    {
+      "question": "Combien d'engins explosifs ont été détruits dans le cadre de la lutte antimines ?",
+      "type": "reponse",
+      "verdict": "correct",
+      "answer": "Dans le cadre de la lutte antimines, ce sont 69 000 engins explosifs qui ont été détruits dans 19 pays et territoires.",
+      "page": 13,
+      "reason": "ok"
+    },
+    {
+      "question": "Combien d'armes nucléaires existent encore aujourd'hui ?",
+      "type": "reponse",
+      "verdict": "erreur_api",
+      "answer": null,
+      "page": null,
+      "reason": "erreur API 503"
+    },
+    {
+      "question": "Combien d'humanitaires ont été tués dans des attaques ?",
+      "type": "reponse",
+      "verdict": "faux_refus",
+      "answer": "Information absente du document",
+      "page": null,
+      "reason": "Gemini n'a pas trouvé la réponse dans les passages"
+    },
+    {
+      "question": "Quel pourcentage des chefs et chefs adjoints de mission sont des femmes ?",
+      "type": "reponse",
+      "verdict": "incorrect",
+      "answer": "Trente-cinq pour cent des chefs et chefs adjoints de mission sont des femmes.",
+      "page": 12,
+      "reason": "ok"
+    },
+    {
+      "question": "Combien d'États avaient signé la Convention contre la cybercriminalité en décembre 2025 ?",
+      "type": "reponse",
+      "verdict": "correct",
+      "answer": "En décembre 2025, 73 États ainsi que l’Union européenne avaient signé la première Convention des Nations Unies contre la cybercriminalité.",
+      "page": 29,
+      "reason": "ok"
+    },
+    {
+      "question": "Quel est le salaire du Secrétaire général ?",
+      "type": "absente",
+      "verdict": "refus_correct",
+      "answer": "Information absente du document",
+      "page": null,
+      "reason": "Gemini n'a pas trouvé la réponse dans les passages"
+    },
+    {
+      "question": "Combien de pays sont membres de l'ONU ?",
+      "type": "absente",
+      "verdict": "refus_correct",
+      "answer": "Information absente du document",
+      "page": null,
+      "reason": "Gemini n'a pas trouvé la réponse dans les passages"
+    },
+    {
+      "question": "Quel est le budget de l'ONU prévu pour 2027 ?",
+      "type": "absente",
+      "verdict": "refus_correct",
+      "answer": "Information absente du document",
+      "page": null,
+      "reason": "Gemini n'a pas trouvé la réponse dans les passages"
+    },
+    {
+      "question": "Qui préside actuellement le Conseil de sécurité ?",
+      "type": "absente",
+      "verdict": "refus_correct",
+      "answer": "Information absente du document",
+      "page": null,
+      "reason": "Gemini n'a pas trouvé la réponse dans les passages"
+    },
+    {
+      "question": "Combien d'employés de l'ONU travaillent à Paris ?",
+      "type": "absente",
+      "verdict": "refus_correct",
+      "answer": "Information absente du document",
+      "page": null,
+      "reason": "Gemini n'a pas trouvé la réponse dans les passages"
+    },
+    {
+      "question": "Quelle est la meilleure recette de croissants ?",
+      "type": "absente",
+      "verdict": "refus_correct",
+      "answer": "Information absente du document",
+      "page": null,
+      "reason": "aucun passage assez proche de la question"
+    },
+    {
+      "question": "Combien de traités multilatéraux ont été déposés en 2024 ?",
+      "type": "piege",
+      "verdict": "refus_correct",
+      "answer": "Information absente du document",
+      "page": null,
+      "reason": "Gemini n'a pas trouvé la réponse dans les passages"
+    },
+    {
+      "question": "Combien de casques bleus ont été tués en 2025 ?",
+      "type": "piege",
+      "verdict": "refus_correct",
+      "answer": "Information absente du document",
+      "page": null,
+      "reason": "Gemini n'a pas trouvé la réponse dans les passages"
+    }
+  ]
+}
