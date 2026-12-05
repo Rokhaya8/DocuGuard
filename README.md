@@ -38,6 +38,23 @@ flowchart LR
 
 Python · LangChain · LangGraph · API Gemini · FAISS · BM25 · sentence-transformers · Pydantic · PyMuPDF · Streamlit
 
+## Architecture du projet
+
+```
+docuguard/
+├── config.py       # réglages : modèles, découpage, recherche, seuils
+├── ingest.py       # lecture et nettoyage du PDF, découpage en chunks
+├── index.py        # embeddings, FAISS, BM25 et recherche hybride
+├── rag.py          # réponse sourcée et garde-fous
+├── extract.py      # fiche de synthèse et vérification des chiffres
+└── agent.py        # agent, outils et vérification finale
+evaluation/
+├── questions.json      # jeu de questions test
+├── eval_retrieval.py   # évaluation de la recherche
+└── eval_answers.py     # évaluation des réponses
+app.py              # interface Streamlit
+```
+
 ## Lancer en local
 
 ```bash
