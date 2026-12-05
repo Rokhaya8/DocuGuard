@@ -11,3 +11,4 @@ fastapi
 uvicorn
 streamlit
 python-dotenv
+rank-bm25

@@ -66,7 +66,7 @@ def ask(index, question):
     passages = index.search(question)
 
     # Garde-fou 1 : aucun passage assez proche -> refus sans appeler Gemini
-    if not passages or passages[0]["score"] < MIN_SCORE:
+    if not passages or max(p["score"] for p in passages) < MIN_SCORE:
         return refuse("aucun passage assez proche de la question", passages)
 
     prompt = f"Passages du document :\n\n{format_passages(passages)}\n\nQuestion : {question}"

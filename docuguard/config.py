@@ -24,6 +24,10 @@ EMBED_MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 
 TOP_K = 4  # nombre de passages renvoyés par la recherche
 
+# "hybrid" = embeddings + BM25 ; "dense" = embeddings seuls (ancienne version)
+SEARCH_MODE = "hybrid"
+RRF_K = 60  # constante de la fusion par rangs (valeur standard)
+
 # --- Garde-fous (étape 1, partie D) ---
 # Sous ce score, aucun passage n'est jugé assez proche : refus sans appeler Gemini.
 # Volontairement bas : il ne doit éliminer que les questions hors sujet.

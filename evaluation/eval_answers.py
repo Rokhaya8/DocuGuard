@@ -11,6 +11,7 @@ from docuguard.config import GEMINI_MODEL, TOP_K
 from docuguard.extract import numbers_in
 from docuguard.index import build_index
 from docuguard.rag import ABSENT, ask
+from docuguard.config import GEMINI_MODEL, SEARCH_MODE, TOP_K
 
 QUESTIONS_PATH = "evaluation/questions.json"
 PDF_PATH = "data/rapport_onu_2026.pdf"
@@ -92,7 +93,7 @@ def main():
     chemin = f"{RESULTS_DIR}/reponses_{horodatage}.json"
     with open(chemin, "w", encoding="utf-8") as f:
         json.dump(
-            {"date": horodatage, "modele": GEMINI_MODEL, "top_k": TOP_K,
+                {"date": horodatage, "modele": GEMINI_MODEL, "top_k": TOP_K, "recherche": SEARCH_MODE,
              "resume": dict(compte), "details": details},
             f, ensure_ascii=False, indent=2,
         )
