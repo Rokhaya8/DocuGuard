@@ -31,6 +31,7 @@ def normalize(text):
     """Met un texte sous une forme standard pour comparer des citations."""
     text = text.lower()
     text = text.replace("\u2019", "'").replace("\u2018", "'")  # apostrophes typographiques -> droites
+    text = re.sub(r"[«»“”\"]", "", text)  # ignore le style des guillemets
     text = re.sub(r"\s+", " ", text)
     return text.strip(" .;:")  # ignore la ponctuation en début et fin
 

@@ -32,3 +32,8 @@ MIN_SCORE = 0.40
 # --- Extraction structurée (étape 2) ---
 # Taille maximale du texte envoyé à Gemini pour faire la fiche
 EXTRACT_MAX_CHARS = 150_000
+
+# --- Agent (étape 3) ---
+# Modèle utilisé par l'agent. Par défaut le même que pour le reste du projet.
+# Si l'agent s'arrête trop tôt ou choisit mal ses outils, essaie gemini-3.6-flash.
+AGENT_MODEL = os.getenv("AGENT_MODEL", GEMINI_MODEL)

@@ -152,3 +152,30 @@ def numbers_are_faithful(item_text, quote):
     if PERCENT_RE.search(item_text) and not PERCENT_RE.search(quote):
         return False
     return True
+
+LABELS = {
+    "points_cles": "Points clés",
+    "chiffres_cles": "Chiffres clés",
+    "definitions": "Définitions",
+    "a_retenir": "À retenir",
+}
+
+
+def format_fiche(fiche):
+    """Met en forme la fiche en Markdown, en séparant clairement l'élément et sa preuve."""
+    lines = [
+        f"## {fiche['titre']}",
+        "",
+        f"**Résumé** (synthèse rédigée par DocuGuard) : {fiche['resume']}",
+    ]
+    for section, label in LABELS.items():
+        items = fiche[section]
+        if not items:
+            continue  # rubrique vide : on ne l'affiche pas
+        lines += ["", f"### {label}"]
+        for item in items:
+            lines.append(f"- {item['text']}")
+            lines.append(f"  - *Preuve* : « {item['quote']} » (page {item['page']} du PDF)")
+    if fiche["rejetes"]:
+        lines += ["", f"*{len(fiche['rejetes'])} élément(s) écarté(s) faute de preuve suffisante.*"]
+    return "\n".join(lines)
