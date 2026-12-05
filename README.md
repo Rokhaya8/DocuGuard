@@ -2,6 +2,8 @@
 
 **Un agent IA qui répond à vos questions sur un document PDF en s'appuyant uniquement sur son contenu, pour des réponses fiables et toujours sourcées.**
 
+🔗 **Démo en ligne** : _lien à venir_
+
 ---
 
 ## Pourquoi
