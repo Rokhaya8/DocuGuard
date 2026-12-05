@@ -13,3 +13,11 @@ if not GOOGLE_API_KEY:
 
 # Modèle Gemini à utiliser (modifiable dans .env sans toucher au code)
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.6-flash")
+
+# --- Découpage du texte (étape 1, partie B) ---
+CHUNK_SIZE = 800      # taille maximale d'un chunk, en caractères
+CHUNK_OVERLAP = 120   # caractères répétés entre deux chunks consécutifs
+
+# --- Embeddings (étape 1, partie C) ---
+# Modèle multilingue : il comprend le français. Vecteurs de 384 nombres.
+EMBED_MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
